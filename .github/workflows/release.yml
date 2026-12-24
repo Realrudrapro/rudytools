@@ -1,0 +1,27 @@
+name: Release build
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x86_64 release
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+      - name: Build desktop
+        run: cargo build --release --locked --package rudytools-desktop --target x86_64-pc-windows-msvc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rudytools-desktop-windows-x86_64
+          path: target/x86_64-pc-windows-msvc/release/rudytools-desktop.exe
+          if-no-files-found: error
