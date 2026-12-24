@@ -24,9 +24,18 @@ fn main() -> eframe::Result<()> {
         eprintln!("Could not initialize application logging: {error}");
     }
 
+    let icon_image = image::load_from_memory(include_bytes!("../assets/favicon.ico"))
+        .map_err(|error| eframe::Error::AppCreation(Box::new(error)))?;
+    let icon = egui::IconData {
+        rgba: icon_image.to_rgba8().into_raw(),
+        width: icon_image.width(),
+        height: icon_image.height(),
+    };
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("RudyTools Desktop")
+            .with_icon(icon)
             .with_inner_size([1120.0, 760.0])
             .with_min_inner_size([760.0, 520.0]),
         ..Default::default()
@@ -867,6 +876,13 @@ fn format_accent(color: egui::Color32) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn desktop_icon_is_a_square_image() {
+        let icon = image::load_from_memory(include_bytes!("../assets/favicon.ico"))
+            .expect("embedded desktop icon should be a valid image");
+        assert_eq!(icon.width(), icon.height());
+    }
 
     #[test]
     fn accent_parser_accepts_only_six_digit_hex_colors() {

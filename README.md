@@ -24,6 +24,12 @@ cargo run -p rudytools-desktop
 Verify the workspace with `cargo fmt --all -- --check`, `cargo check --workspace`,
 `cargo clippy --workspace --all-targets -- -D warnings`, and `cargo test --workspace`.
 
+## Download for Windows
+
+Download the latest Windows x86_64 executable from
+[GitHub Releases](https://github.com/Realrudrapro/rudytools/releases/latest). The executable
+is also attached to each versioned release.
+
 See [development setup](docs/development/setup.md), [architecture](docs/architecture/overview.md),
 and [workspace dependencies](docs/architecture/workspace-dependencies.md).
 

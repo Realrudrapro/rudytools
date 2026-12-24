@@ -1,9 +1,10 @@
 # Releasing
 
-The initial release workflow builds the desktop executable for Windows x86_64 when manually
-dispatched or when a `v*` tag is pushed. It publishes the executable as a workflow artifact;
-publishing installer packages and signed releases is intentionally out of scope until the
-application packaging and signing process is established.
+The release workflow builds the desktop executable for Windows x86_64 when manually
+dispatched or when a `v*` tag is pushed. It publishes a workflow artifact for both triggers
+and attaches the executable to the GitHub Release for version tags. Installer packages and
+signed releases remain out of scope until the application packaging and signing process is
+established.
 
 Before tagging a release:
 

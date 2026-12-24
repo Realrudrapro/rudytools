@@ -8,6 +8,7 @@ rust-version.workspace = true
 [dependencies]
 eframe.workspace = true
 egui.workspace = true
+image.workspace = true
 rudy-config = { version = "0.1.0", path = "../../crates/rudy-config" }
 rudy-core = { version = "0.1.0", path = "../../crates/rudy-core" }
 rudy-logging = { version = "0.1.0", path = "../../crates/rudy-logging" }
