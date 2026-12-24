@@ -26,9 +26,10 @@ Verify the workspace with `cargo fmt --all -- --check`, `cargo check --workspace
 
 ## Download for Windows
 
-Download the latest Windows x86_64 executable from
-[GitHub Releases](https://github.com/Realrudrapro/rudytools/releases/latest). The executable
-is also attached to each versioned release.
+Download the latest Windows x86_64 installer from
+[GitHub Releases](https://github.com/Realrudrapro/rudytools/releases/latest). Run the setup
+file to install RudyTools, add a Start Menu shortcut, and optionally create a desktop
+shortcut. The installer includes an uninstaller.
 
 See [development setup](docs/development/setup.md), [architecture](docs/architecture/overview.md),
 and [workspace dependencies](docs/architecture/workspace-dependencies.md).

@@ -1,10 +1,9 @@
 # Releasing
 
-The release workflow builds the desktop executable for Windows x86_64 when manually
-dispatched or when a `v*` tag is pushed. It publishes a workflow artifact for both triggers
-and attaches the executable to the GitHub Release for version tags. Installer packages and
-signed releases remain out of scope until the application packaging and signing process is
-established.
+The release workflow builds the desktop executable for Windows x86_64 and packages it in an
+Inno Setup installer when manually dispatched or when a `v*` tag is pushed. It publishes the
+installer as a workflow artifact for both triggers and attaches it to the GitHub Release for
+version tags. Signed releases remain out of scope until the signing process is established.
 
 Before tagging a release:
 
